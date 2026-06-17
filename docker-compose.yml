@@ -1,0 +1,42 @@
+version: '3.9'
+
+services:
+
+  glms-db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: glms-db
+
+    environment:
+      SA_PASSWORD: "YourStrong@Passw0rd"
+      ACCEPT_EULA: "Y"
+
+    ports:
+      - "1433:1433"
+
+    
+
+  glms-api:
+    build:
+      context: ./glms-api
+
+    container_name: glms-api
+
+    ports:
+      - "8080:8080"
+
+    depends_on:
+    - glms-db
+
+    
+
+  glms-frontend:
+    build:
+      context: ./glms-frontend
+
+    container_name: glms-frontend
+
+    ports:
+      - "8081:8081"
+
+    depends_on:
+    - glms-api
